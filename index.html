@@ -171,9 +171,10 @@
 <option value="12">SET 13 -- U i_e ing</option>
 <option value="13">SET 14 -- U i_e ing ue</option>
 <option value="14">SET 15 -- U i_e ing ue or</option>
-<option value="15">SET 16 -- ir or oi</option>
+<option value="15">SET 16 -- or oi</option>
 <option value="16">SET 17 -- ir or oi ou</option>
 <option value="17">SET 18 -- ir or oi ou ue</option>
+<option value="18">SET 19 -- o or</option>
         </select>
         <button id="setGoBtn">Go</button>
       </div>
@@ -201,25 +202,196 @@ const SANTA_NORM  = 'graphic/santa.png';
 
 /* Set 定義 */
 const SETS = [
-  { reds: ['b','k','d','f','g','h','n'], whites: ['a'] },
-  { reds: ['l','m','j','p','r','s','t'], whites: ['a','i'] },
-  { reds: ['b','k','d','f','g','h','n'], whites: ['a','i','e'] },
-  { reds: ['l','m','j','p','r','s','t'], whites: ['a','i','e','o'] },
-  { reds: ['b','k','d','f','g','h','n'], whites: ['a','i','e','o','u'] },
-  { reds: ['l','m','j','p','r','s','t'], whites: ['a','e'] },
-  { reds: ['b','k','d','f','g','h','n'], whites: ['ic','A'] },
-  { reds: ['l','m','j','p','r','s','t'], whites: ['ic','A','E'] },
-  { reds: ['b','k','d','f','g','h','n'], whites: ['ic','A','E','I'] },
-  { reds: ['l','m','j','p','r','s','t'], whites: ['ic','A','E','I','O'] },
-  { reds: ['b','k','d','f','g','h','n'], whites: ['E','i'] },
-  { reds: ['l','m','j','p','r','s','t'], whites: ['E','U'] },
-  { reds: ['b','k','d','f','g','h','n'], whites: ['U','ite','eng'] },
-  { reds: ['l','m','j','p','r','s','t'], whites: ['U','ite','eng','ue'] },
-  { reds: ['b','k','d','f','g','h','n'], whites: ['U','ite','eng','ue','or'] },
-  { reds: ['l','m','j','p','r','s','t'], whites: ['ir','or','oi']},
-  { reds: ['b','k','d','f','g','h','n'], whites: ['ir','or','oi','ou'] },
-  { reds: ['l','m','j','p','r','s','t'], whites: ['ir','or','oi','ou','ue']},
-]
+  // SET 1 -- a
+  {
+    reds: ['b','k','d','f','g','h','n'],
+    whites: ['a'],
+    pairs: [
+      ['b','a'], ['k','a'], ['d','a'], ['f','a'],
+      ['g','a'], ['h','a'], ['n','a']
+    ]
+  },
+
+  // SET 2 -- a i
+  {
+    reds: ['l','m','j','p','r','s','t'],
+    whites: ['a','i'],
+    pairs: [
+      ['l','a'], ['m','i'], ['j','a'], ['p','i'],
+      ['r','a'], ['s','i'], ['t','a']
+    ]
+  },
+
+  // SET 3 -- a i e
+  {
+    reds: ['b','k','d','f','g','h','n'],
+    whites: ['a','i','e'],
+    pairs: [
+      ['b','a'], ['k','i'], ['d','e'], ['f','i'],
+      ['g','a'], ['h','e'], ['n','a']
+    ]
+  },
+
+  // SET 4 -- a i e o
+  {
+    reds: ['l','m','j','p','r','s','t'],
+    whites: ['a','i','e','o'],
+    pairs: [
+      ['l','a'], ['m','i'], ['j','e'], ['p','o'],
+      ['r','a'], ['s','e'], ['t','i']
+    ]
+  },
+
+  // SET 5 -- a i e o u
+  {
+    reds: ['b','k','d','f','g','h','n'],
+    whites: ['a','i','e','o','u'],
+    pairs: [
+      ['b','u'], ['k','o'], ['d','e'], ['f','i'],
+      ['g','a'], ['h','e'], ['n','o']
+    ]
+  },
+
+  // SET 6 -- a e
+  {
+    reds: ['l','m','j','p','r','s','t'],
+    whites: ['a','e'],
+    pairs: [
+      ['l','a'], ['m','e'], ['j','a'], ['p','e'],
+      ['r','a'], ['s','e'], ['t','a']
+    ]
+  },
+
+  // SET 7 -- ic A
+  {
+    reds: ['b','k','d','f','g','h','n'],
+    whites: ['ic','A'],
+    pairs: [
+      ['b','ic'], ['k','A'], ['d','ic'], ['f','A'],
+      ['g','ic'], ['h','A'], ['n','ic']
+    ]
+  },
+
+  // SET 8 -- ic A E
+  {
+    reds: ['l','m','j','p','r','s','t'],
+    whites: ['ic','A','E'],
+    pairs: [
+      ['l','ic'], ['m','A'], ['j','E'], ['p','ic'],
+      ['r','A'], ['s','E'], ['t','ic']
+    ]
+  },
+
+  // SET 9 -- ic A E I
+  {
+    reds: ['b','k','d','f','g','h','n'],
+    whites: ['ic','A','E','I'],
+    pairs: [
+      ['n','A'], ['d','ic'], ['k','E'], ['f','I'],
+      ['g','ic'], ['h','A'], ['b','E']
+    ]
+  },
+
+  // SET 10 -- ic A E I O
+  {
+    reds: ['l','m','j','p','r','s','t'],
+    whites: ['ic','A','E','I','O'],
+    pairs: [
+      ['l','O'], ['m','I'], ['j','E'], ['p','A'],
+      ['r','ic'], ['s','O'], ['t','I']
+    ]
+  },
+
+  // SET 11 -- E i
+  {
+    reds: ['b','k','d','f','g','h','n'],
+    whites: ['E','i'],
+    pairs: [
+      ['b','E'], ['k','i'], ['d','E'], ['f','i'],
+      ['g','E'], ['h','i'], ['n','E']
+    ]
+  },
+
+  // SET 12 -- E U
+  {
+    reds: ['l','m','j','p','r','s','t'],
+    whites: ['E','U'],
+    pairs: [
+      ['l','E'], ['m','U'], ['j','E'], ['t','U'],
+      ['r','E'], ['s','U'], ['p','E']
+    ]
+  },
+
+  // SET 13 -- U ite eng
+  {
+    reds: ['b','k','d','f','g','h','n'],
+    whites: ['U','ite','eng'],
+    pairs: [
+      ['g','U'], ['k','ite'], ['n','eng'], ['b','U'],
+      ['f','ite'], ['h','eng'], ['d','ite']
+    ]
+  },
+
+  // SET 14 -- U ite eng ue
+  {
+    reds: ['l','m','j','p','r','s','t'],
+    whites: ['U','ite','eng','ue'],
+    pairs: [
+      ['m','U'], ['m','ite'], ['j','eng'], ['l','ue'],
+      ['p','U'], ['s','ite'], ['t','eng']
+    ]
+  },
+
+  // SET 15 -- U ite eng ue or
+  {
+    reds: ['b','k','d','f','g','h','n'],
+    whites: ['U','ite','eng','ue','or'],
+    pairs: [
+      ['g','or'], ['h','U'], ['d','ite'], ['f','eng'],
+      ['b','ue'], ['k','or'], ['n','eng']
+    ]
+  },
+
+  // SET 16 -- or oi
+  {
+    reds: ['l','m','j','p','r','s','t'],
+    whites: ['or','oi'],
+    pairs: [
+      ['l','or'], ['m','oi'], ['j','or'], ['t','oi'],
+      ['r','or'], ['s','oi'], ['p','or']
+    ]
+  },
+
+  // SET 17 -- ir or oi ou
+  {
+    reds: ['b','k','d','f','g','h','n'],
+    whites: ['ir','or','oi','ou'],
+    pairs: [
+      ['f','ir'], ['k','or'], ['d','oi'], ['b','ou'],
+      ['g','ir'], ['h','oi'], ['n','or']
+    ]
+  },
+
+  // SET 18 -- ir or oi ou ue
+  {
+    reds: ['l','m','j','p','r','s','t'],
+    whites: ['ir','or','oi','ou','ue'],
+    pairs: [
+      ['l','ir'], ['m','or'], ['j','oi'], ['p','ou'],
+      ['r','ue'], ['s','ir'], ['t','ue']
+    ]
+  },
+
+  // SET 19 -- o or
+  {
+    reds: ['b','k','d','f','g','h','n'],
+    whites: ['o','or'],
+    pairs: [
+      ['b','o'], ['k','or'], ['f','o'], ['d','or'],
+      ['g','o'], ['h','or'], ['n','o']
+    ]
+  }
+];
 
 
 
@@ -478,19 +650,24 @@ function buildTreeBaubles(treeSelector, letters, spots, isRight){
 function previewWhiteAudio(rawToken){
   const t = String(rawToken).trim();
 
-  // AEIOU / aeiou → 不播放預聽
-  if (/^[AEIOU]$/.test(t) || /^[aeiou]$/.test(t)) {
-    return;
+  let key;
+
+  switch (t) {
+    case 'A': key = 'ai'; break;
+    case 'E': key = 'ee'; break;
+    case 'I': key = 'y';  break;
+    case 'O': key = 'oa'; break;
+    case 'U': key = 'ew'; break;
+    default:  key = t.toLowerCase();
   }
 
-  const key = t.toLowerCase();
   const src = `${AUDIO_PATH}${key}.mp3`;
 
   try {
     const audio = new Audio(src);
 
-    // 以下組合細聲 30%
     const quietTokens = ['ic', 'ite', 'eng', 'ue', 'ir', 'oi', 'or', 'ou'];
+
     if (quietTokens.includes(key)) {
       audio.volume = 0.4;
     }
@@ -498,7 +675,6 @@ function previewWhiteAudio(rawToken){
     audio.play();
   } catch (e) {}
 }
-
 /* ========= 等比縮放 ========= */
 function applyScale(){
   const frame = document.getElementById('frame');
@@ -614,14 +790,14 @@ function letterOf(node){
 }
 function shuffle(a){ for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function makeQueue(set){
-  const reds=[...(set.reds||[])], whites=[...(set.whites||[])];
-  shuffle(reds); shuffle(whites); if(!whites.length) whites.push('a');
-  const L=reds.length, must=whites.slice(0, Math.min(whites.length, L));
-  const seq=[...must]; while(seq.length<L) seq.push( whites[Math.floor(Math.random()*whites.length)] );
-  shuffle(seq);
-  return reds.map((r,i)=>({r, w:seq[i]}));
-}
+  if (Array.isArray(set.pairs) && set.pairs.length) {
+    return shuffle(
+      set.pairs.map(([r, w]) => ({ r, w }))
+    );
+  }
 
+  return [];
+}
 /* ========== 題目流程 ========== */
 function lockBell(lock){
   bellLocked = lock;
